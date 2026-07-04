@@ -1,0 +1,12 @@
+ERROR CORREGIDO: user_roles_role_check no permitía DIRECTOR
+
+Si ya tenías una base de datos creada con una versión anterior, PostgreSQL podía conservar un CHECK antiguo en la tabla user_roles.
+Eso hacía fallar el backend al insertar el rol DIRECTOR.
+
+Solución rápida en pgAdmin:
+
+ALTER TABLE user_roles DROP CONSTRAINT IF EXISTS user_roles_role_check;
+ALTER TABLE user_roles ADD CONSTRAINT user_roles_role_check
+CHECK (role IN ('ADMIN','ANALYST','DIRECTOR','VIEWER'));
+
+En esta versión también se agregó una reparación automática al iniciar el backend.

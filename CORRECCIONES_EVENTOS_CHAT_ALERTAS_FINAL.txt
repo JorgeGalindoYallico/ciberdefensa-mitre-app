@@ -1,0 +1,41 @@
+CORRECCIONES REALIZADAS
+
+1. Eventos de Seguridad
+- Se agregaron ayudas explicativas al costado/debajo de cada campo del formulario.
+- Ahora el sistema explica qué significa cada tipo de evento:
+  NETWORK: red, firewall, conexiones externas o salida de datos.
+  AUTH: login, intentos fallidos, credenciales o accesos sospechosos.
+  WEB: portal, intranet o actividad web.
+  FILE: lectura, descarga o movimiento de archivos sensibles.
+  SYSTEM: servidor, equipo, antivirus o scripts.
+- También se agregó explicación para severidad, activo afectado, puntaje de riesgo, canal y destinatario.
+
+2. Chat de Alertas
+- Se quitaron los números/burbujas laterales de cada conversación.
+- Al abrir una conversación, el sistema marca automáticamente los mensajes enviados/pendientes como leídos.
+- Los mensajes del chat ya no cambian de color por estado SENT/READ/FAILED; ahora mantienen el mismo color oscuro del módulo.
+- Se mantuvo el detalle de alerta y seguimiento, pero el chat se ve más uniforme.
+
+3. Importante
+- Debes volver a colocar tus credenciales reales en backend/src/main/resources/application.yml:
+  Twilio SID
+  Twilio Auth Token
+  número SMS Twilio
+  correo Gmail
+  contraseña de aplicación Gmail
+- No subas esas credenciales a GitHub ni las muestres en capturas.
+
+4. Ejecución recomendada
+Backend:
+- Ejecutar CiberdefensaMitreApplication.
+
+Frontend:
+- Abrir terminal en frontend.
+- Ejecutar:
+  npx ng serve --port 4200
+
+Si sale error EPERM de Angular/Vite:
+  taskkill /F /IM node.exe
+  cmd /c rmdir /s /q .angular
+  npm cache clean --force
+  npx ng serve --port 4200

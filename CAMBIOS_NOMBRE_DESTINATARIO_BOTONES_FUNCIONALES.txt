@@ -1,0 +1,49 @@
+CAMBIOS APLICADOS
+=================
+
+1. Nombre real del destinatario en Chat de Alertas
+--------------------------------------------------
+Se agregó el campo "Nombre del destinatario" dentro de Eventos de Seguridad, en la sección "Notificación preventiva inmediata".
+
+Ahora el flujo es:
+Evento de Seguridad -> Notificación preventiva inmediata -> Nombre del destinatario -> Canal -> Destinatario -> Envío automático.
+
+Ejemplo:
+Nombre del destinatario: Joao Adriano Bernabe Hidalgo
+Canal: WhatsApp
+Destinatario: whatsapp:+51998365520
+
+Con esto, en Chat de Alertas ya no se muestra de forma genérica "Administrador TI" para las nuevas notificaciones, sino el nombre real registrado.
+
+2. Botón Actualizar en Chat de Alertas
+--------------------------------------
+Se corrigió el botón Actualizar para recargar el historial real de notificaciones desde el backend y mantener la conversación seleccionada.
+
+3. Botones de Alertas
+---------------------
+Se corrigió:
+- Limpiar filtros: limpia búsqueda, nivel, estado, tipo y fechas.
+- Actualizar: vuelve a consultar el backend para cargar alertas nuevas.
+- Filtros de críticas, altas y medias: funcionan sobre los datos actualizados.
+
+4. Botón Filtros en Eventos de Seguridad
+----------------------------------------
+Se conectó el botón Filtros para consultar el backend usando:
+- búsqueda por palabra clave,
+- fecha desde,
+- fecha hasta,
+- severidad,
+- tipo de evento.
+
+5. IPFE y alertas dinámicas
+---------------------------
+Se mantiene la lógica para que los eventos HIGH o CRITICAL relacionados con filtración/exfiltración aparezcan en:
+- Eventos de Seguridad,
+- Alertas,
+- Notificaciones,
+- Chat de Alertas,
+- Riesgo Preventivo.
+
+NOTA
+====
+Después de reemplazar los archivos, reiniciar backend y frontend.

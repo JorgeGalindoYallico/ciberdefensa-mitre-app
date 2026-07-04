@@ -1,0 +1,29 @@
+CORRECCIÓN FINAL - LOGIN, CREAR CUENTA Y PUERTOS DEL FRONTEND
+
+Se corrigió lo siguiente:
+
+1. Login demo
+   - admin@colegio.edu.pe / Admin123*
+   - director@colegio.edu.pe / Director123*
+   Ahora se reestablecen automáticamente al iniciar el backend, aunque la base PostgreSQL ya tuviera usuarios antiguos.
+
+2. Crear cuenta
+   - Se corrigió el bloqueo por CORS cuando Angular/WebStorm abre el frontend en puertos como 50517, 51963 o 4200.
+   - Ahora el backend acepta cualquier puerto local de desarrollo: localhost:*, 127.0.0.1:* y red local 192.168.*.*.
+
+3. Base de datos existente
+   - El backend repara automáticamente restricciones antiguas de user_roles y security_notifications.
+   - También se incluye database/05_fix_login_register_constraints.sql por si deseas ejecutarlo manualmente.
+
+4. Frontend
+   - run_frontend.bat levanta Angular en el puerto 4200 para evitar confusiones.
+
+PASOS RECOMENDADOS:
+1. Reemplaza el proyecto con este ZIP.
+2. Abre el backend y configura application.yml si necesitas correo/SMS.
+3. Ejecuta el backend.
+4. Ejecuta el frontend con frontend/run_frontend.bat o con: npx ng serve --port 4200
+5. Entra a http://localhost:4200/login
+6. Prueba admin@colegio.edu.pe / Admin123*
+7. Prueba director@colegio.edu.pe / Director123*
+8. Para cuenta nueva, usa un correo que no exista todavía.

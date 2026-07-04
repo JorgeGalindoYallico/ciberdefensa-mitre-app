@@ -1,0 +1,52 @@
+IMPLEMENTACIÓN NUEVA: LOGS DEL COLEGIO + CHATBOT DEL ADMINISTRADOR TI
+
+1. ¿Qué se agregó?
+
+Se agregó una ventana nueva llamada:
+
+LOGS + Chatbot
+
+Ruta:
+http://localhost:4200/logs-chatbot
+
+2. ¿Qué hace?
+
+El sistema ahora permite pegar LOGS del colegio provenientes de firewall, servidor académico, intranet, sistema de notas, autenticación o equipos administrativos.
+
+Cada LOG se procesa así:
+
+LOG del colegio
+→ se almacena el LOG original en PostgreSQL
+→ se normaliza el mensaje
+→ se convierte en evento de seguridad
+→ se clasifica por severidad: LOW, MEDIUM, HIGH o CRITICAL
+→ se relaciona con MITRE ATT&CK si coincide con reglas de detección
+→ si es HIGH o CRITICAL, se genera alerta
+→ se dispara notificación al Administrador TI por los canales configurados: WhatsApp, correo, SMS o interno
+→ el Chatbot TI muestra el resumen preventivo
+
+3. Tablas nuevas
+
+raw_security_logs:
+Guarda cada línea de LOG original, sistema fuente, host, IP, usuario, tipo de evento, severidad y evento generado.
+
+ti_chatbot_messages:
+Guarda los mensajes del chatbot para el Administrador TI.
+
+4. Endpoints nuevos
+
+GET  /api/logs
+POST /api/logs/ingest
+GET  /api/logs/sample
+GET  /api/chatbot/messages
+POST /api/chatbot/ask
+
+5. LOGS de ejemplo
+
+2026-06-29 22:15:04 FW-EDGE-01 src=192.168.1.88 user=admin@colegio.edu.pe transferencia inusual hacia drive externo bytes_out=850000000
+2026-06-29 22:16:12 WEB-INTRA-01 ip=190.12.44.8 user=director@colegio.edu.pe failed login credenciales incorrectas
+2026-06-29 22:17:30 SRV-ACA-01 user=usuario.demo lectura masiva y compresion de archivos academicos zip
+
+6. Explicación para exposición
+
+El sistema trabaja la prevención de filtración de datos a partir del análisis de LOGS. Los LOGS permiten hacer seguimiento a las actividades del colegio, como accesos fallidos, transferencias inusuales, conexiones externas o descargas masivas. El programa almacena estos registros en una base de datos PostgreSQL, los clasifica mediante reglas de detección, los relaciona con MITRE ATT&CK y genera alertas. Cuando el nivel de riesgo es alto o crítico, el sistema envía una notificación automática al Administrador TI por WhatsApp, correo o SMS y el chatbot muestra una explicación del evento con recomendaciones preventivas.

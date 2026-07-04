@@ -1,0 +1,39 @@
+IMPLEMENTACIÓN INNOVADORA: MOTOR DE CORRELACIÓN PREVENTIVA DE EXFILTRACIÓN ESCOLAR
+
+Se agregó un módulo innovador al sistema para que no analice los eventos de seguridad de manera aislada.
+El motor correlaciona varias señales previas y construye una posible cadena de exfiltración antes de que la fuga de datos se concrete.
+
+Flujo evaluado por el motor:
+1. Intentos fallidos repetidos de autenticación.
+   MITRE T1110 - Brute Force.
+2. Acceso válido sospechoso desde una IP u origen no habitual.
+   MITRE T1078 - Valid Accounts.
+3. Lectura masiva, descarga o recolección de archivos académicos.
+   MITRE T1119 - Automated Collection.
+4. Transferencia o salida hacia un servicio externo no autorizado.
+   MITRE T1567 - Exfiltration Over Web Service.
+
+Resultado del sistema:
+- Genera una cadena preventiva con puntaje 0 a 100.
+- Clasifica el riesgo como Bajo, Medio, Alto o Crítico.
+- Explica por qué se relacionaron los eventos.
+- Muestra recomendaciones para el Administrador TI.
+- Genera un resumen ejecutivo para el Director del Colegio.
+
+Nuevos archivos principales:
+BACKEND:
+- service/CorrelationService.java
+- web/CorrelationController.java
+
+FRONTEND:
+- pages/correlation/correlation.component.ts
+- Ruta: /correlacion-preventiva
+
+Endpoint principal:
+GET /api/correlation/chains
+
+Endpoint de demostración académica:
+POST /api/correlation/demo-chain
+
+Uso sugerido para exposición:
+Explicar que el sistema no solo registra alertas, sino que detecta patrones encadenados que podrían indicar una fuga de información en etapa temprana. Esto permite prevenir una exfiltración de datos antes de que la información salga del entorno escolar.

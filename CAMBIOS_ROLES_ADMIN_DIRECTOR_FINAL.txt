@@ -1,0 +1,31 @@
+CAMBIOS FINALES - ADMINISTRADOR TI Y DIRECTOR DEL COLEGIO
+
+1. Se agregó acceso diferenciado por rol desde el Login:
+   - Administrador TI: admin@colegio.edu.pe / Admin123*
+   - Director del Colegio: director@colegio.edu.pe / Director123*
+
+2. Administrador TI:
+   - Mantiene sus módulos operativos: Dashboard, Eventos de Seguridad, Alertas, MITRE ATT&CK, Reportes, Intentos Fallidos, Notificaciones, Riesgo Preventivo, Chat de Alertas y LOGS + Chatbot.
+   - El Chat de Alertas fue rediseñado con estilo premium oscuro, similar al modelo aprobado.
+   - Conserva envío manual de mensajes desde el chat y recepción de respuestas vía webhook de Twilio.
+   - El chat muestra destinatarios dinámicos según las notificaciones reales generadas.
+
+3. Director del Colegio:
+   - Se agregó un Panel Ejecutivo de Reportes.
+   - Incluye reportes recibidos, incidentes críticos, alertas pendientes, estado general de seguridad, bandeja de reportes, gráficos ejecutivos y detalle del reporte seleccionado.
+   - El menú del Director NO incluye Activos Institucionales, según la indicación final.
+   - El enfoque del Director es revisar reportes, solicitar seguimiento, descargar PDF y enviar observaciones.
+
+4. Backend:
+   - Se mantiene el endpoint del webhook de Twilio:
+     POST /api/webhooks/twilio/whatsapp
+   - Se mantiene el endpoint para mensajes manuales desde Chat de Alertas:
+     POST /api/notifications/chat-message
+   - La columna direction de security_notifications queda como columna nullable con valor por defecto en la entidad para evitar errores con datos antiguos.
+
+5. Para probar respuestas reales de WhatsApp:
+   - Ejecutar backend en localhost:8080.
+   - Ejecutar ngrok: ngrok http 8080.
+   - En Twilio Sandbox Settings colocar:
+     https://TU_URL_NGROK/api/webhooks/twilio/whatsapp
+     Método: POST.

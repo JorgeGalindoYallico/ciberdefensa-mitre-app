@@ -1,0 +1,32 @@
+CORRECCION DASHBOARD EN TIEMPO REAL - FINAL
+
+Se corrigió el Dashboard Principal para que deje de usar datos estáticos de mayo.
+
+Cambios implementados:
+1. El backend /api/dashboard ahora devuelve datos reales desde PostgreSQL.
+2. Eventos Totales se calcula desde security_events.
+3. Alertas Activas se calcula desde alerts en estado OPEN.
+4. Eventos Críticos se calcula desde eventos de severidad CRITICAL.
+5. Sistemas Monitoreados se calcula desde los activos registrados.
+6. Eventos por Nivel de Riesgo se genera dinámicamente con CRITICAL, HIGH, MEDIUM y LOW.
+7. Eventos por Día muestra los últimos 7 días reales tomando la fecha actual del sistema.
+8. Últimas Alertas / Eventos se llena con los últimos eventos reales.
+9. Eventos Críticos Recientes se llena con los últimos eventos CRITICAL reales.
+10. El botón Actualizar dashboard ahora vuelve a consultar el backend.
+11. El dashboard también se actualiza automáticamente cada 10 segundos.
+
+Archivos modificados:
+- backend/src/main/java/edu/upc/ciberdefensa/repository/SecurityEventRepository.java
+- backend/src/main/java/edu/upc/ciberdefensa/service/DashboardService.java
+- frontend/src/app/pages/dashboard/dashboard.component.ts
+
+Modo de prueba:
+1. Ejecutar backend.
+2. Ejecutar frontend en localhost:4200.
+3. Registrar un evento nuevo en Eventos de Seguridad.
+4. Volver al Dashboard Principal.
+5. Presionar Actualizar dashboard o esperar 10 segundos.
+6. Los totales, gráficos y tablas deben cambiar automáticamente.
+
+Nota:
+El gráfico de Eventos por Día ya no debe mostrar fechas de mayo. Ahora debe mostrar los últimos 7 días reales, por ejemplo: 25 Jun, 26 Jun, 27 Jun, 28 Jun, 29 Jun, 30 Jun, 01 Jul.

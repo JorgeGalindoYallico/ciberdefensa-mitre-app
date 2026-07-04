@@ -1,0 +1,28 @@
+INNOVACIÓN IMPLEMENTADA: ÍNDICE PREVENTIVO DE FILTRACIÓN ESCOLAR (IPFE)
+
+Se agregó un módulo innovador para la tesis llamado "Riesgo Preventivo Escolar".
+
+Objetivo:
+Priorizar eventos de seguridad con mayor probabilidad de convertirse en una filtración de datos en colegios.
+
+Diferencia frente a un sistema tradicional:
+Un dashboard común solo muestra alertas. El IPFE calcula un puntaje de 0 a 100 considerando el contexto educativo, la sensibilidad del dato escolar, el activo afectado, la frecuencia del comportamiento y la técnica MITRE ATT&CK asociada.
+
+Fórmula conceptual:
+IPFE = Severidad + Criticidad del activo + Sensibilidad del dato + Técnica MITRE + Frecuencia del evento
+
+Escala:
+0-39: Riesgo bajo
+40-69: Riesgo medio
+70-90: Riesgo alto
+91-100: Riesgo crítico
+
+Ubicación en el sistema:
+Menú lateral -> Riesgo Preventivo
+Ruta: http://localhost:4200/riesgo-preventivo
+
+También se agregó endpoint backend:
+GET http://localhost:8080/api/preventive-risk/summary
+
+Cómo explicarlo en tesis:
+Como aporte innovador, la aplicación incorpora un Índice Preventivo de Filtración Escolar, el cual calcula un puntaje de riesgo considerando la severidad del evento, la criticidad del activo, la sensibilidad del dato comprometido, la frecuencia del comportamiento y la técnica MITRE ATT&CK asociada. A diferencia de un sistema tradicional que solo muestra alertas, este módulo prioriza los eventos con mayor probabilidad de derivar en una filtración de datos y genera una explicación preventiva para el Administrador TI.

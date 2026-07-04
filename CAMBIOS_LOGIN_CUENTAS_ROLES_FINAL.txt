@@ -1,0 +1,61 @@
+CAMBIOS APLICADOS - LOGIN, CREAR CUENTA Y ROLES
+=================================================
+
+1. Corrección crítica del login
+-------------------------------
+Antes, cuando el backend rechazaba una contraseña incorrecta, el frontend activaba una sesión demo y dejaba entrar al sistema.
+Ahora eso fue corregido:
+
+- Si la contraseña es incorrecta, NO se inicia sesión.
+- El sistema muestra el mensaje: "Credenciales incorrectas".
+- El intento queda registrado en Intentos Fallidos.
+- Solo se ingresa si el backend valida correo y contraseña correctamente.
+
+Credenciales válidas de prueba:
+Administrador TI:
+  admin@colegio.edu.pe
+  Admin123*
+
+Director del Colegio:
+  director@colegio.edu.pe
+  Director123*
+
+2. Crear cuenta desde el login
+------------------------------
+Se agregó una pestaña "Crear cuenta" en la pantalla de login.
+Permite registrar:
+
+- Nombres
+- Apellidos
+- Correo institucional
+- Contraseña
+- Confirmación de contraseña
+- Rol: Administrador TI o Director del Colegio
+
+Al crear la cuenta correctamente, el sistema inicia sesión y redirige según el rol:
+
+- Administrador TI -> Dashboard del Administrador
+- Director del Colegio -> Panel Ejecutivo de Reportes
+
+3. Nombre completo y rol visible
+--------------------------------
+En la barra superior ahora se muestra el nombre completo del usuario autenticado y su rol real:
+
+- Rol: Administrador TI
+- Rol: Director del Colegio
+- Rol: Analista de Seguridad
+
+4. Rol Director agregado al backend
+-----------------------------------
+Se agregó el rol DIRECTOR al backend para diferenciarlo correctamente del rol VIEWER.
+El usuario director@colegio.edu.pe queda actualizado automáticamente como DIRECTOR al iniciar el backend.
+
+5. LOGS + Chatbot retirado del menú
+-----------------------------------
+Se retiró el módulo LOGS + Chatbot del menú principal del Administrador TI, dejando el flujo más limpio para la tesis.
+
+6. Intentos Fallidos sin LOGS + Chatbot
+--------------------------------------
+Ahora el ejemplo correcto para Intentos Fallidos es:
+
+Cerrar sesión -> intentar ingresar con contraseña incorrecta -> el sistema registra el intento -> NO permite entrar -> volver a ingresar con contraseña correcta -> revisar Intentos Fallidos.

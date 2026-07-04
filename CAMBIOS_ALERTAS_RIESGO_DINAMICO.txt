@@ -1,0 +1,41 @@
+CORRECCIÓN FINAL: ALERTAS Y RIESGO PREVENTIVO DINÁMICO
+
+Problema detectado:
+- Los eventos nuevos sí se guardaban y sí enviaban WhatsApp/correo/SMS.
+- También aparecían en Notificaciones y Chat de Alertas.
+- Pero la ventana Alertas y Riesgo Preventivo no siempre mostraban los eventos nuevos porque esas vistas tenían datos base/demo o no recalculaban el ranking IPFE desde la base de datos.
+
+Corrección aplicada:
+1. Alertas de Seguridad ahora consulta el endpoint real /api/alerts.
+2. Las tarjetas y pestañas de Críticas, Altas y Medias se calculan con alertas reales de la base de datos.
+3. Se agregó botón Actualizar en Alertas.
+4. Riesgo Preventivo ahora consulta /api/preventive-risk/summary.
+5. El backend recalcula el IPFE desde los eventos reales guardados en PostgreSQL.
+6. El IPFE toma en cuenta:
+   - severidad del evento,
+   - criticidad del activo,
+   - sensibilidad del dato,
+   - técnica MITRE o patrón detectado,
+   - frecuencia o repetición.
+7. El puntaje colocado en el formulario de Eventos también se respeta como referencia de riesgo.
+8. Cuando se registra un evento HIGH o CRITICAL relacionado con posible exfiltración, debe aparecer en:
+   - Eventos de Seguridad,
+   - Alertas,
+   - Notificaciones,
+   - Chat de Alertas,
+   - Riesgo Preventivo.
+
+Prueba recomendada:
+Tipo: NETWORK
+Severidad: CRITICAL
+Origen: Firewall perimetral
+Usuario: secretaria.academica
+Activo: SRV-ACA-01 - Servidor académico
+Puntaje: 96
+Descripción: Se detectó transferencia inusual de archivos con datos sensibles de estudiantes hacia un servicio externo no autorizado. El comportamiento coincide con un posible intento de exfiltración de datos desde el servidor académico del colegio.
+
+Luego revisar:
+1. Alertas > Actualizar
+2. Riesgo Preventivo > Actualizar
+3. Notificaciones
+4. Chat de Alertas

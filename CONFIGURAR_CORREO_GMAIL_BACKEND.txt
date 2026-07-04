@@ -1,0 +1,116 @@
+CONFIGURACIÓN DE CORREO GMAIL PARA EL BACKEND
+=============================================
+
+OBJETIVO
+--------
+Permitir que el sistema envíe alertas por CORREO desde el módulo Eventos de Seguridad.
+
+ARCHIVO QUE DEBES EDITAR
+------------------------
+backend/src/main/resources/application.yml
+
+1) CONFIGURA LA PARTE spring.mail
+---------------------------------
+Busca esta sección:
+
+spring:
+  mail:
+
+Déjala así, cambiando los valores indicados:
+
+spring:
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:TU_CORREO_GMAIL_AQUI}
+    password: ${MAIL_PASSWORD:TU_CONTRASENA_DE_APLICACION_AQUI}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+Ejemplo:
+
+spring:
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:ciberdefensa.alertas@gmail.com}
+    password: ${MAIL_PASSWORD:abcd efgh ijkl mnop}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+IMPORTANTE:
+- En password NO va tu contraseña normal de Gmail.
+- Va la CONTRASEÑA DE APLICACIÓN de Google.
+- Esa contraseña se obtiene en: Cuenta Google > Seguridad > Verificación en 2 pasos > Contraseñas de aplicaciones.
+
+2) ACTIVA CORREO EN app.notifications
+-------------------------------------
+Busca esta sección:
+
+app:
+  notifications:
+
+Debe tener:
+
+email-enabled: true
+
+Y configura el destino y emisor:
+
+default-email-recipient: ${NOTIFY_DEFAULT_EMAIL:tu_correo_destino@gmail.com}
+email-from: ${NOTIFY_EMAIL_FROM:${MAIL_USERNAME:tu_correo_emisor@gmail.com}}
+
+Ejemplo:
+
+default-email-recipient: ${NOTIFY_DEFAULT_EMAIL:pieroalessandro2906@gmail.com}
+email-from: ${NOTIFY_EMAIL_FROM:${MAIL_USERNAME:ciberdefensa.alertas@gmail.com}}
+
+3) PROBAR DESDE EL SISTEMA WEB
+------------------------------
+1. Reinicia el backend.
+2. Entra como Administrador TI.
+3. Ve a Eventos de Seguridad.
+4. Llena un evento HIGH o CRITICAL.
+5. En Notificación preventiva inmediata selecciona:
+   - Canal de alerta: Correo
+   - Destinatario: tu_correo_destino@gmail.com
+   - Enviar automáticamente: activado
+6. Presiona Guardar evento y evaluar alerta.
+7. Revisa la bandeja de entrada y Spam.
+8. Revisa el módulo Notificaciones.
+
+4) PRUEBA DIRECTA POR API OPCIONAL
+----------------------------------
+Si quieres probar solo correo sin crear evento, usa Postman/Thunder Client:
+
+POST http://localhost:8080/api/test/email
+
+Headers:
+Authorization: Bearer TU_TOKEN_ADMIN
+Content-Type: application/json
+
+Body:
+{
+  "destinatario": "tu_correo_destino@gmail.com",
+  "asunto": "Prueba correo ciberdefensa",
+  "mensaje": "Correo de prueba enviado desde el backend.",
+  "nombreDestinatario": "Administrador TI"
+}
+
+5) ERRORES COMUNES
+------------------
+- Authentication failed: la contraseña de aplicación está mal o pegaste la contraseña normal de Gmail.
+- Mail server connection failed: revisa host smtp.gmail.com y puerto 587.
+- No llega: revisar Spam/No deseado.
+- Canal deshabilitado: revisar email-enabled: true.
+
+NO MUESTRES EN CAPTURAS:
+- Contraseña de aplicación de Gmail.
+- Auth Token de Twilio.

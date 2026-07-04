@@ -1,0 +1,31 @@
+CAMBIOS IMPLEMENTADOS - EVENTOS + NOTIFICACIÓN INMEDIATA
+
+1. Se mantiene la pestaña Notificaciones como historial y control de envíos.
+2. Se mantiene la pestaña Chat de Alertas como vista tipo conversación para verificar mensajes enviados.
+3. En la pestaña Eventos de Seguridad se agregó la sección:
+   "Notificación preventiva inmediata".
+
+Ahora, al registrar un evento, el usuario puede indicar:
+- Canal de alerta: WhatsApp, Correo, SMS o Interna.
+- Destinatario: número o correo del Administrador TI.
+- Activar o desactivar el envío automático.
+
+FUNCIONAMIENTO:
+Evento de Seguridad registrado
+→ El backend lo clasifica con reglas de detección
+→ Si el riesgo es HIGH o CRITICAL
+→ Se genera una alerta
+→ Se envía la notificación al canal elegido
+→ Queda registrada en Notificaciones
+→ Aparece como conversación en Chat de Alertas
+
+FORMATOS DE DESTINATARIO:
+- WhatsApp: whatsapp:+51999999999
+- SMS: +51999999999
+- Correo: admin@colegio.edu.pe
+- Interna: interno@plataforma.local
+
+IMPORTANTE:
+Para envío real por WhatsApp debe estar configurado Twilio WhatsApp Sandbox o WhatsApp Business.
+Para correo real debe estar configurado SMTP.
+Para SMS real debe estar configurado un número SMS de Twilio y sms-enabled=true.

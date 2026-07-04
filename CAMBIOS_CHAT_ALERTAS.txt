@@ -1,0 +1,41 @@
+CAMBIOS REALIZADOS
+
+1. Se retiraron del menú lateral las pestañas:
+   - Estadísticas
+   - Incidentes
+   - Activos
+   - Configuración
+
+2. Se mantuvieron las pestañas principales:
+   - Dashboard
+   - Eventos de Seguridad
+   - Alertas
+   - MITRE ATT&CK
+   - Reportes
+   - Intentos Fallidos
+   - Notificaciones
+   - LOGS + Chatbot
+
+3. Se agregó una nueva pestaña:
+   - Chat de Alertas
+
+Ruta:
+   http://localhost:4200/chat-alertas
+
+FUNCIONAMIENTO DEL CHAT DE ALERTAS
+
+El Chat de Alertas permite visualizar las notificaciones enviadas al Administrador TI como si fuera una conversación tipo WhatsApp.
+
+Muestra:
+   - destinatario
+   - canal utilizado: WhatsApp, correo, SMS o interno
+   - asunto de la alerta
+   - mensaje enviado
+   - severidad: LOW, MEDIUM, HIGH o CRITICAL
+   - estado: Enviado, Leído, Pendiente o Fallido
+   - fecha y hora del envío
+
+El objetivo es corroborar si la notificación se envió correctamente y registrar si fue leída dentro del sistema.
+
+Nota:
+En un entorno real, la confirmación automática de lectura de WhatsApp requiere configurar los callbacks/webhooks de Twilio en una URL pública. En este prototipo, el sistema permite marcar el mensaje como leído desde la plataforma para evidenciar seguimiento del Administrador TI.

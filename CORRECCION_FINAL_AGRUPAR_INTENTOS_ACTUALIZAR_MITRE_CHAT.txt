@@ -1,0 +1,44 @@
+CORRECCIÓN FINAL - ADMINISTRADOR TI
+
+Cambios implementados:
+
+1. Intentos fallidos agrupados
+- El endpoint /api/auth-logs ahora agrupa por usuario + IP + origen.
+- Ya no se muestran muchas filas repetidas por el mismo usuario.
+- La columna N° de intentos muestra el total acumulado del grupo.
+
+2. Envío de alerta para cualquier severidad
+- Si "Enviar automáticamente" está activado, el sistema envía la alerta aunque el evento sea LOW, MEDIUM, HIGH o CRITICAL.
+- Si la casilla no está activada, el evento queda como pendiente.
+- Las recomendaciones automáticas TI se generan solo para HIGH o CRITICAL.
+
+3. Botones Actualizar corregidos
+- Alertas: recarga datos del backend.
+- Riesgo Preventivo: recarga resumen IPFE.
+- Correlación Preventiva: recarga cadenas preventivas.
+- Dashboard Administrador TI: agrega botón de actualización y recarga métricas.
+
+4. Chat de Alertas uniforme
+- Se quitó el contador numérico tipo "5 mensajes" en el encabezado del chat.
+- El diseño del mensaje queda uniforme, sin colores diferentes por estado enviado/fallido/leído.
+- Al abrir una conversación, el sistema marca como leído lo que corresponda.
+
+5. MITRE ATT&CK con pestañas funcionales
+- Vista de Matriz.
+- Técnicas Detectadas.
+- Grupos de Técnicas.
+- Software.
+- Procedimientos.
+- Cada pestaña muestra contenido propio y permite navegar sin quedarse estática.
+
+IMPORTANTE:
+Después de descomprimir este ZIP, vuelve a colocar tus credenciales reales en:
+backend/src/main/resources/application.yml
+
+Debes revisar:
+- Gmail username.
+- Gmail contraseña de aplicación.
+- Twilio Account SID.
+- Twilio Auth Token.
+- Número WhatsApp Sandbox.
+- Número SMS Twilio.

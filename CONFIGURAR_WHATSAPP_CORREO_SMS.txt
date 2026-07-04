@@ -1,0 +1,129 @@
+CONFIGURACIÓN DE ALERTAS REALES POR WHATSAPP, CORREO Y SMS
+
+1. FUNCIONAMIENTO AUTOMÁTICO
+
+El sistema envía alertas automáticamente cuando un LOG del colegio se clasifica como HIGH o CRITICAL.
+
+LOG del colegio
+→ se guarda en PostgreSQL
+→ se clasifica como evento de seguridad
+→ si es HIGH o CRITICAL, genera alerta
+→ se envía notificación al Administrador TI por los canales habilitados:
+   - Interno
+   - WhatsApp
+   - Correo
+   - SMS
+
+2. WHATSAPP CON TWILIO SANDBOX
+
+Tu WhatsApp debe estar unido al Sandbox. Debes mandar:
+
+join mathematics-suddenly
+
+al número:
+
++1 415 523 8886
+
+Si Twilio respondió "You are all set", ya está autorizado.
+
+En application.yml:
+
+app:
+  notifications:
+    whatsapp-enabled: true
+    default-whatsapp-recipient: "whatsapp:+51TU_NUMERO"
+    whatsapp:
+      account-sid: "TU_ACCOUNT_SID"
+      auth-token: "TU_AUTH_TOKEN"
+      from-number: "whatsapp:+14155238886"
+
+3. SMS CON TWILIO
+
+Para SMS necesitas un número Twilio con capacidad de SMS.
+En Twilio entra a:
+
+Phone Numbers → Manage → Active numbers
+
+y copia tu número SMS en formato internacional. Ejemplo:
+
++15017122661
+
+En cuentas Trial, el número destino debe estar verificado en Twilio.
+El número destino se escribe sin whatsapp, solo así:
+
++51998365520
+
+En application.yml:
+
+app:
+  notifications:
+    sms-enabled: true
+    default-sms-recipient: "+51TU_NUMERO"
+    sms:
+      from-number: "+TU_NUMERO_TWILIO_SMS"
+
+4. CORREO REAL CON GMAIL
+
+Para Gmail debes usar una contraseña de aplicación. No uses tu contraseña normal.
+
+spring:
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: "tu_correo@gmail.com"
+    password: "tu_app_password"
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+app:
+  notifications:
+    email-enabled: true
+    default-email-recipient: "correo_destino@gmail.com"
+    email-from: "tu_correo@gmail.com"
+
+5. EJEMPLO COMPLETO
+
+app:
+  notifications:
+    internal-enabled: true
+    email-enabled: true
+    whatsapp-enabled: true
+    sms-enabled: true
+    default-email-recipient: "admin@colegio.edu.pe"
+    default-whatsapp-recipient: "whatsapp:+51998365520"
+    default-sms-recipient: "+51998365520"
+    email-from: "tu_correo@gmail.com"
+    whatsapp:
+      account-sid: "ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      auth-token: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      from-number: "whatsapp:+14155238886"
+    sms:
+      from-number: "+15017122661"
+
+6. PROBAR DESDE EL SISTEMA
+
+Abre:
+
+http://localhost:4200/notifications
+
+Prueba por separado:
+
+Canal: WhatsApp
+Destinatario: whatsapp:+51998365520
+
+Canal: SMS
+Destinatario: +51998365520
+
+Canal: Correo
+Destinatario: correo_destino@gmail.com
+
+7. REINICIAR BACKEND
+
+Después de cambiar application.yml, siempre detén y vuelve a ejecutar el backend.
+
+IMPORTANTE:
+No compartas tu Auth Token de Twilio en capturas ni chats. Si ya se mostró, regenera el token en Twilio.

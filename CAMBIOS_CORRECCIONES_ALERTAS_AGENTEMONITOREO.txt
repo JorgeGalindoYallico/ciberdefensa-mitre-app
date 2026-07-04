@@ -1,0 +1,39 @@
+CAMBIOS IMPLEMENTADOS
+
+1. Alertas de Seguridad
+- Se corrigieron las pestañas: Todas, Críticas, Altas y Medias.
+- Ahora cada pestaña filtra correctamente las alertas mostradas en la tabla.
+- También se puede seleccionar el nivel desde las tarjetas KPI.
+
+2. Intentos Fallidos
+- Se corrigió el botón Actualizar.
+- Ahora consulta el endpoint /api/auth-logs y refresca la tabla.
+- Si el backend no responde, mantiene los datos de demostración y muestra aviso.
+
+3. Notificaciones
+- Se eliminó Telegram de los canales disponibles.
+- La ventana queda como historial y auditoría de notificaciones enviadas automáticamente.
+- Mantiene: Correo, WhatsApp, SMS y Notificación interna.
+
+4. Agente de monitoreo
+- Se incorporó la explicación y flujo del agente de monitoreo en LOGS + Chatbot.
+- El agente recopila eventos del sistema operativo, procesos y conexiones de red.
+- El backend Spring Boot recibe los LOGS y ejecuta el motor de análisis basado en reglas y MITRE ATT&CK.
+- Solo los eventos vinculados a posible exfiltración de datos se almacenan en PostgreSQL.
+- Los eventos informativos no relacionados se descartan.
+- Los eventos HIGH o CRITICAL generan alerta y notificación automática al Administrador TI.
+
+5. Dashboard
+- Se agregó una sección que explica el flujo:
+  Agente -> Spring Boot -> MITRE ATT&CK -> PostgreSQL -> Angular.
+
+FLUJO FINAL DEL SISTEMA
+
+Agente de monitoreo
+-> Sistema operativo / procesos / red
+-> Spring Boot
+-> Reglas + MITRE ATT&CK
+-> PostgreSQL solo para eventos relacionados con exfiltración
+-> Dashboard Angular
+-> Alerta HIGH / CRITICAL
+-> Notificación al Administrador TI

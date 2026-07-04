@@ -1,0 +1,21 @@
+CAMBIOS FINALES
+
+1. Chat de Alertas
+- Se corrigió el botón Actualizar.
+- Se dejó visible solo los chats de Joao Adriano Bernabe Hidalgo y Jorge Matías Galindo Yallico.
+- Se corrigió la visualización del nombre real del destinatario usando el campo Nombre del destinatario y los números registrados.
+
+2. Eventos de Seguridad
+- Se corrigió el botón Aplicar filtros.
+- Ahora filtra por búsqueda, fecha, nivel de riesgo y tipo de evento.
+- Se agregó botón Limpiar.
+
+3. Intentos Fallidos
+- Se corrigió el botón Aplicar filtros.
+- Ahora filtra por usuario, IP, resultado y rango de fechas.
+- Se agregó botón Limpiar.
+
+4. Notificaciones
+- Se mantiene como historial/auditoría de alertas enviadas automáticamente desde Eventos de Seguridad.
+
+Nota: Los mensajes antiguos pueden seguir existiendo en PostgreSQL, pero la vista Chat de Alertas solo mostrará los dos chats solicitados.

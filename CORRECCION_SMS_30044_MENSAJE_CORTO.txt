@@ -1,0 +1,29 @@
+CORRECCION SMS TWILIO - ERROR 30044
+
+Problema detectado:
+Twilio recibia la solicitud del backend, pero el SMS fallaba con Error Code 30044 y # SEGMENTS = 8.
+Esto ocurre porque en cuenta Trial el mensaje SMS era demasiado largo.
+
+Correccion aplicada:
+En backend/src/main/java/edu/upc/ciberdefensa/service/NotificationService.java se modifico el envio por Twilio para que:
+
+- WHATSAPP envie el mensaje completo.
+- EMAIL envie el mensaje completo.
+- SMS envie automaticamente un mensaje resumido y corto.
+
+Ejemplo de SMS enviado ahora:
+ALERTA HIGH: posible exfiltracion. Usuario: usuario.interna. Riesgo: 92. Revise el sistema.
+
+Objetivo:
+Que Twilio lo envie como 1 segmento y no como 8 segmentos.
+
+Luego de reemplazar el proyecto:
+1. Verificar en application.yml:
+   app.notifications.sms-enabled: true
+   app.notifications.sms.from-number: "+19153368467"
+   app.notifications.default-sms-recipient: "+51998365520"
+
+2. Reiniciar backend.
+3. Enviar evento HIGH o CRITICAL con canal SMS.
+4. Revisar Twilio > Monitor > Logs > Messaging.
+5. Debe aparecer con # SEGMENTS = 1 y estado Sent/Delivered.

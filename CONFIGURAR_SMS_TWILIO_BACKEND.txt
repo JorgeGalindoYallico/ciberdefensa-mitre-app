@@ -1,0 +1,128 @@
+CONFIGURAR SMS CON TWILIO EN EL BACKEND
+=======================================
+
+Este proyecto ya incluye el envío de SMS desde el backend.
+No tienes que copiar clases manualmente. Solo debes configurar tus credenciales.
+
+1) ARCHIVO QUE DEBES EDITAR
+---------------------------
+Abre:
+
+backend/src/main/resources/application.yml
+
+Busca esta parte:
+
+app:
+  notifications:
+    sms-enabled: ${NOTIFY_SMS_ENABLED:false}
+    default-sms-recipient: ${NOTIFY_DEFAULT_SMS:+51TU_NUMERO}
+    whatsapp:
+      account-sid: ${TWILIO_ACCOUNT_SID:PEGA_AQUI_TU_ACCOUNT_SID}
+      auth-token: ${TWILIO_AUTH_TOKEN:PEGA_AQUI_TU_AUTH_TOKEN}
+    sms:
+      from-number: ${TWILIO_SMS_FROM:+15017122661}
+
+2) QUÉ DEBES CAMBIAR
+--------------------
+Para activar SMS, cambia:
+
+sms-enabled: ${NOTIFY_SMS_ENABLED:false}
+
+por:
+
+sms-enabled: ${NOTIFY_SMS_ENABLED:true}
+
+Luego coloca tus datos reales de Twilio:
+
+account-sid: TU_ACCOUNT_SID
+
+auth-token: TU_AUTH_TOKEN
+
+from-number: TU_NUMERO_SMS_TWILIO
+
+Ejemplo:
+
+app:
+  notifications:
+    sms-enabled: true
+    default-sms-recipient: +51987654321
+    whatsapp:
+      account-sid: ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+      auth-token: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    sms:
+      from-number: +14150000000
+
+IMPORTANTE:
+- El from-number debe ser un número SMS real comprado/asignado en Twilio.
+- No uses whatsapp:+14155238886 para SMS. Ese número es solo para WhatsApp Sandbox.
+- El destinatario debe ir con código de país. Ejemplo Perú: +51987654321.
+- Si tu cuenta Twilio es Trial, el número destino debe estar verificado en Twilio.
+
+3) PROBAR DESDE TU SISTEMA
+--------------------------
+Entra como Administrador TI.
+Ve a:
+
+Eventos de Seguridad
+
+Llena un evento CRITICAL o HIGH.
+En la parte de notificación coloca:
+
+Nombre del destinatario: Administrador TI
+Canal de alerta: SMS
+Destinatario: +51987654321
+Enviar automáticamente: activado
+
+Luego presiona:
+
+Guardar evento y evaluar alerta
+
+Después revisa:
+
+Notificaciones
+
+Ahí debe salir canal SMS y estado SENT o FAILED.
+
+4) ENDPOINT DE PRUEBA INCLUIDO
+------------------------------
+También se agregó un endpoint para probar SMS directamente:
+
+POST http://localhost:8080/api/test/sms
+
+Requiere iniciar sesión como ADMIN y enviar el token Bearer.
+
+Body JSON:
+
+{
+  "destinatario": "+51987654321",
+  "nombreDestinatario": "Administrador TI",
+  "mensaje": "ALERTA DE PRUEBA: SMS enviado desde el sistema de ciberdefensa."
+}
+
+Si responde estado SENT, el SMS fue enviado.
+Si responde FAILED, revisa el detalle del error.
+
+5) ARCHIVOS DEL BACKEND RELACIONADOS
+------------------------------------
+- backend/src/main/java/edu/upc/ciberdefensa/service/NotificationService.java
+  Aquí está el envío real por SMS usando la API HTTP de Twilio.
+
+- backend/src/main/java/edu/upc/ciberdefensa/web/SmsTestController.java
+  Aquí está el endpoint de prueba /api/test/sms.
+
+- backend/src/main/resources/application.yml
+  Aquí se configuran las credenciales y el número Twilio.
+
+6) ERRORES COMUNES
+------------------
+Twilio respondió 401:
+Credenciales incorrectas. Revisa Account SID y Auth Token.
+
+Twilio respondió 400:
+Número from o to incorrecto. Usa formato +51XXXXXXXXX para destino.
+
+Cuenta Trial:
+Verifica primero tu número destino en Twilio.
+
+No llega el SMS pero sale SENT:
+Revisa Message Logs en Twilio.

@@ -1,0 +1,26 @@
+CORRECCIÓN FINAL - ASISTENTE DE RECOMENDACIONES TI + WHATSAPP BIDIRECCIONAL
+
+Cambios implementados:
+1. Al registrar un evento HIGH o CRITICAL, el backend genera automáticamente una recomendación para el Administrador TI.
+2. La recomendación aparece en Chat de Alertas como conversación: Asistente de Recomendaciones TI.
+3. No se registra manualmente: se genera según tipo de evento, severidad, puntaje, activo, usuario y MITRE.
+4. Se restauró el webhook de WhatsApp:
+   POST /api/webhooks/twilio/whatsapp
+5. El Chat de Alertas ahora se actualiza automáticamente cada 5 segundos para mostrar respuestas de WhatsApp sin salir de la pantalla.
+
+Para WhatsApp bidireccional:
+- Ejecutar backend en puerto 8080.
+- Ejecutar: ngrok http 8080
+- En Twilio Sandbox, configurar When a Message Comes In:
+  https://TU_URL_NGROK/api/webhooks/twilio/whatsapp
+  Method: POST
+
+Si tu base PostgreSQL ya existía, ejecutar:
+  database/06_fix_recommendation_chat_whatsapp.sql
+
+No olvides volver a colocar en application.yml tus datos reales:
+- Twilio Account SID
+- Twilio Auth Token
+- Número SMS Twilio
+- Correo Gmail
+- Contraseña de aplicación Gmail

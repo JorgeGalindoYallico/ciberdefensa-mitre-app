@@ -1,0 +1,32 @@
+CAMBIOS FINALES - NOTIFICACIONES COMO HISTORIAL Y AUDITORÍA
+
+Se actualizó la pestaña Notificaciones de Alerta para que ya no sea el formulario principal de envío.
+
+Nuevo flujo recomendado:
+
+1. Eventos de Seguridad
+   - Aquí se registra el evento.
+   - Aquí se elige el canal de notificación: WhatsApp, Correo, SMS o Interna.
+   - Aquí se coloca el destinatario.
+   - Si el evento es HIGH o CRITICAL, el sistema envía la alerta automáticamente.
+
+2. Notificaciones
+   - Funciona como historial técnico y auditoría de mensajes.
+   - Muestra total de mensajes, críticas, enviadas y fallidas.
+   - Permite filtrar por canal, estado, severidad, fecha y texto.
+   - Permite revisar a quién se envió, por qué canal, a qué hora, qué evento lo originó y el estado del envío.
+   - Ya no incluye el formulario principal de envío manual.
+
+3. Chat de Alertas
+   - Muestra las alertas como conversación tipo WhatsApp.
+   - Sirve para comprobar visualmente el mensaje enviado al Administrador TI.
+
+4. LOGS + Chatbot
+   - Procesa logs del colegio.
+   - Clasifica eventos de seguridad.
+   - Si detecta HIGH o CRITICAL, genera alerta y notificación automática.
+   - El chatbot explica el riesgo y la recomendación para el Administrador TI.
+
+Explicación para exposición:
+
+La ventana Notificaciones no es el punto de envío principal. El envío se realiza desde el registro del evento o desde el procesamiento de logs. Esta ventana funciona como panel de auditoría, permitiendo revisar la trazabilidad de los mensajes enviados automáticamente: destinatario, canal, estado de entrega, estado de lectura, evento asociado y mensaje generado.
